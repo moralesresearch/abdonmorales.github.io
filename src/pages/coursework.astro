@@ -320,6 +320,55 @@ const spring2026 = [
 			" Roles of relative prices and information, with a focus on constrained optimization." +
 			" Four lecture hours a week for one semester.",
 	},
+];
+
+const summer2026 = [
+	{
+		id: 1,
+		title: "ECE 316: Digital Logic Design",
+		description:
+			"Explore boolean algebra; analysis and design of combinational and sequential logic circuits;" +
+			" state machine design using state tables and state graphs; simulation of combinational and sequential circuits;" +
+			" applications to computer design; and hardware description languages and FPGAs." +
+			" Three lecture hours and one recitation hour a week for one semester.",
+	},
+	{
+		id: 2,
+		title: "ECE 402: Introduction to Electrical Engineering",
+		description:
+			"Examine the scope and nature of professional activities of electrical engineers, including problem-solving techniques;" +
+			" analysis and design methods; engineering professional ethics; and analysis of analog resistive circuits," +
+			" including Thevenin/Norton equivalents, mesh analysis, nodal analysis, and operational amplifiers (DC response).",
+	},
+];
+
+const fall2026 = [
+	{
+		id: 1,
+		title: "ECE 461L: Software Engineering and Design Laboratory",
+		description:
+			"Examine generation of concrete software engineering artifacts at all stages of the software life-cycle processes;" +
+			" mapping stakeholder needs to system requirements; object-oriented design and analysis; and test-driven development." +
+			" Explore design tools, design patterns, refactoring, and integration testing, along with cloud DevOps concepts such as" +
+			" microservices, containers, and APIs, culminating in deploying software at scale to the cloud." +
+			" Three lecture hours and three laboratory hours a week for one semester.",
+	},
+	{
+		id: 2,
+		title: "ECO 420S: Math Microeconomic Theory Advanced Application",
+		description:
+			"Examine mathematical treatment of microeconomic theory " +
+			"with application to real world subjects. Explore mathematical methods " +
+			"used by economists and apply them to analyze consumer behavior, choice " +
+			"under uncertainty, theory of the firm, game theory and general equilibrium.",
+	},
+	{
+		id: 3,
+		title: "GEO 320S: Introduction to Atmospheric Sciences",
+		description:
+			"Introduction to the concepts, theory, and fundamentals of physical and dynamical meteorology." +
+			" Three lecture hours a week for one semester.",
+	},
 	{
 		id: 4,
 		title: "ECE 351K: Probability and Random Processes",
@@ -367,6 +416,14 @@ const spring2026 = [
 				<div class="semester-section">
 					<h2 class="semester-title">Spring 2026</h2>
 					<DropdownList dropdownItems={spring2026} />
+				</div>
+				<div class="semester-section">
+					<h2 class="semester-title">Summer 2026</h2>
+					<DropdownList dropdownItems={summer2026} />
+				</div>
+				<div class="semester-section">
+					<h2 class="semester-title">Fall 2026</h2>
+					<DropdownList dropdownItems={fall2026} />
 				</div>
 			</section>
 
