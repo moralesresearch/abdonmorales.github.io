@@ -518,3 +518,41 @@ body:not(.using-mouse) button:focus {
 		font-size: var(--text-base);
 	}
 }
+
+/* Liquid Glass (glisse) ----------------------------------------------------
+   Hosts get the `has-liquid-glass` class and a <LiquidGlass> island as a
+   child. Until the island hydrates (or if JS is off), the host keeps its
+   own frosted look. Once Astro drops the island's `ssr` attribute, the host
+   hands its background over to the glass layer. Glisse bends the backdrop
+   only in Chromium; elsewhere it falls back to a frosted blur. */
+.has-liquid-glass {
+	position: relative;
+	isolation: isolate;
+}
+
+.liquid-glass-layer {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: var(--glass-radius, inherit);
+	pointer-events: none;
+}
+
+.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer) {
+	background: none;
+	border-color: transparent;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer)::before,
+.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer)::after {
+	display: none;
+}
+
+@media (forced-colors: active) {
+	.liquid-glass-layer {
+		display: none;
+	}
+}
