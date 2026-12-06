@@ -1,4 +1,8 @@
-<div class="pill"><slot /></div>
+---
+import LiquidGlass from './LiquidGlass';
+---
+
+<div class="pill has-liquid-glass"><LiquidGlass client:visible tint="var(--accent-regular)" /><slot /></div>
 
 <style>
 	.pill {
@@ -12,6 +16,7 @@
 			linear-gradient(140deg, color-mix(in srgb, var(--accent-dark) 35%, transparent), transparent 55%),
 			color-mix(in srgb, var(--accent-regular) 78%, var(--glass-ultra-thick) 22%);
 		border-radius: 999rem;
+		--glass-radius: 999rem;
 		font-size: var(--text-md);
 		line-height: 1.35;
 		white-space: nowrap;
