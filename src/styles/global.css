@@ -527,6 +527,7 @@ body:not(.using-mouse) button:focus {
    only in Chromium; elsewhere it falls back to a frosted blur. */
 .has-liquid-glass {
 	position: relative;
+	/* Keeps the layer's z-index: -1 above the host's own background. */
 	isolation: isolate;
 }
 
@@ -538,17 +539,20 @@ body:not(.using-mouse) button:focus {
 	pointer-events: none;
 }
 
-.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer) {
-	background: none;
-	border-color: transparent;
-	box-shadow: none;
-	-webkit-backdrop-filter: none;
-	backdrop-filter: none;
-}
+/* In forced-colors mode the layer is hidden and the host keeps its own look. */
+@media not (forced-colors: active) {
+	.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer) {
+		background: none;
+		border-color: transparent;
+		box-shadow: none;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
 
-.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer)::before,
-.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer)::after {
-	display: none;
+	.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer)::before,
+	.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer)::after {
+		display: none;
+	}
 }
 
 @media (forced-colors: active) {
