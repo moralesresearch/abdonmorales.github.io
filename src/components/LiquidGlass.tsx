@@ -17,7 +17,7 @@ interface Props {
  * existing frosted look; once this island hydrates, global.css swaps that
  * look for the glass (see the `.has-liquid-glass` rules).
  */
-export default function LiquidGlass({ variant = 'regular', tint, interactive = false, className }: Props) {
+export default function LiquidGlass({ variant = 'clear', tint, interactive = false, className }: Props) {
 	return (
 		<Glass
 			aria-hidden="true"

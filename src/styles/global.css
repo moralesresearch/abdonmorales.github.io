@@ -571,6 +571,14 @@ astro-island:has(> .liquid-glass-layer) {
 		display: none;
 	}
 
+	/* Clear glass hardly dims what's behind it, so text on it gets a soft
+	   shadow to stay readable over bright pictures, as Apple does. */
+	.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer) {
+		text-shadow:
+			0 1px 2px rgb(0 0 0 / 0.6),
+			0 0 14px rgb(0 0 0 / 0.45);
+	}
+
 	.semester-section.has-liquid-glass:hover:has(> astro-island) {
 		border-color: var(--accent-regular);
 	}
