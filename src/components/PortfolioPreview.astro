@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
+import LiquidGlass from './LiquidGlass';
 
 interface Props {
 	project: CollectionEntry<'work'>;
@@ -11,7 +12,7 @@ const { data, slug } = Astro.props.project;
 ---
 
 <a class="card glass-panel" href={`/work/${slug}`} data-image-src={data.img}>
-	<span class="title">{data.title}</span>
+	<span class="title has-liquid-glass"><LiquidGlass client:visible />{data.title}</span>
 	<Image 
 		src={data.img} 
 		alt={data.img_alt || ''} 
@@ -24,6 +25,7 @@ const { data, slug } = Astro.props.project;
 		sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 800px"
 		quality={80}
 		data-optimize
+		data-glisse-backdrop
 	/>
 </a>
 
@@ -77,6 +79,7 @@ const { data, slug } = Astro.props.project;
 		background: color-mix(in srgb, var(--glass-ultra-thick) 70%, transparent);
 		color: var(--gray-50);
 		border-radius: 0.75rem;
+		--glass-radius: 0.75rem;
 		border: 1px solid var(--glass-stroke-soft);
 		box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 14%, transparent);
 	}
@@ -109,6 +112,7 @@ const { data, slug } = Astro.props.project;
 
 		.title {
 			border-radius: 1rem;
+			--glass-radius: 1rem;
 		}
 
 		img {

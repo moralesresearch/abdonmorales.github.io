@@ -1,4 +1,6 @@
 ---
+import LiquidGlass from './LiquidGlass';
+
 interface Props {
 	href: string;
 }
@@ -6,7 +8,7 @@ interface Props {
 const { href } = Astro.props;
 ---
 
-<a href={href}><slot /></a>
+<a href={href} class="has-liquid-glass"><LiquidGlass client:visible interactive tint="var(--accent-regular)" /><slot /></a>
 
 <style>
 	a {

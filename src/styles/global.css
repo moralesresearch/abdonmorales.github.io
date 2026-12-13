@@ -301,7 +301,10 @@ h5 {
 
 .liquid-glass {
 	position: relative;
+	/* clip, not hidden: hidden would make this a scroll container and stop the
+	   nav from sticking. Browsers without clip (Safari before 16) keep hidden. */
 	overflow: hidden;
+	overflow: clip;
 	isolation: isolate;
 	border-radius: var(--glass-border-radius);
 	background-color: color-mix(in srgb, var(--glass-surface-strong) 86%, transparent);
@@ -516,5 +519,125 @@ body:not(.using-mouse) button:focus {
 	.involvement-item h3,
 	.skill-category h3 {
 		font-size: var(--text-base);
+	}
+}
+
+/* Liquid Glass (glisse) ----------------------------------------------------
+   Hosts get the `has-liquid-glass` class and a <LiquidGlass> island as a
+   child. Until the island hydrates (or if JS is off), the host keeps its
+   own frosted look. Once Astro drops the island's `ssr` attribute, the host
+   hands its background over to the glass layer. Glisse bends the backdrop
+   only in Chromium; elsewhere it falls back to a frosted blur. */
+.has-liquid-glass {
+	position: relative;
+	/* Keeps the layer's z-index: -1 above the host's own background. */
+	isolation: isolate;
+}
+
+/* Astro's island wrapper is display: contents, so pass the host's corner
+   radius down through it. A host can still set --glass-radius instead. */
+astro-island:has(> .liquid-glass-layer) {
+	border-radius: inherit;
+}
+
+.liquid-glass-layer {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: var(--glass-radius, inherit);
+	pointer-events: none;
+}
+
+/* Interactive glass needs the pointer to light up. Clicks still bubble to the host. */
+.liquid-glass-layer[data-interactive] {
+	pointer-events: auto;
+	cursor: pointer;
+}
+
+/* In forced-colors mode the layer is hidden and the host keeps its own look. */
+@media not (forced-colors: active) {
+	.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer) {
+		background: none;
+		border-color: transparent;
+		box-shadow: none;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
+	/* Only the panels' own highlight overlays; other hosts (like the button
+	   hover overlay) keep their pseudo-elements. */
+	.glass-panel.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer)::before,
+	.glass-panel.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer)::after {
+		display: none;
+	}
+
+	/* Clear glass hardly dims what's behind it, so text on glass that floats
+	   over pictures (the nav and the card titles) gets a soft shadow to stay
+	   readable, as Apple does. */
+	:is(.nav-shell, .nav-capsule, #menu-content, .card .title):has(> astro-island:not([ssr]) > .liquid-glass-layer) {
+		text-shadow:
+			0 1px 2px rgb(0 0 0 / 0.6),
+			0 0 14px rgb(0 0 0 / 0.45);
+	}
+
+	.semester-section.has-liquid-glass:hover:has(> astro-island) {
+		border-color: var(--accent-regular);
+	}
+}
+
+@media (forced-colors: active) {
+	.liquid-glass-layer {
+		display: none;
+	}
+}
+
+/* Nav glass ---------------------------------------------------------------
+   Phones: the whole nav bar is one piece of glass, and so is the drop-down
+   menu. Wider screens: the bar itself goes clear and the title, the links
+   and the social icons each float as their own capsule, the way Apple's
+   toolbars do. Glisse only bends glass smaller than about 80,000 px², and
+   the full-width bar is larger than that, so the capsules bend and the bar
+   could not. */
+.nav-capsule {
+	--glass-radius: 999rem;
+}
+
+#menu-content.menu-content {
+	position: absolute;
+	--glass-radius: 1.25rem;
+}
+
+@media not (min-width: 50em) {
+	.nav-capsule > astro-island > .liquid-glass-layer {
+		display: none;
+	}
+}
+
+@media (min-width: 50em) {
+	.nav-shell > astro-island > .liquid-glass-layer,
+	#menu-content > astro-island > .liquid-glass-layer {
+		display: none;
+	}
+
+	.site-title.nav-capsule {
+		justify-self: start;
+		padding: 0.55rem 1.15rem 0.55rem 0.85rem;
+		border-radius: 999rem;
+	}
+
+	.nav-pill {
+		justify-self: center;
+		border-radius: 999rem;
+	}
+
+	.socials.nav-capsule {
+		padding: 0.15rem 0.35rem;
+		border-radius: 999rem;
+	}
+
+	.nav-pill:has(> astro-island:not([ssr])) .nav-items {
+		background: none;
+		border-color: transparent;
+		box-shadow: none;
 	}
 }
