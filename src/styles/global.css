@@ -301,7 +301,9 @@ h5 {
 
 .liquid-glass {
 	position: relative;
-	/* clip, not hidden: hidden would make this a scroll container and stop the nav from sticking. */
+	/* clip, not hidden: hidden would make this a scroll container and stop the
+	   nav from sticking. Browsers without clip (Safari before 16) keep hidden. */
+	overflow: hidden;
 	overflow: clip;
 	isolation: isolate;
 	border-radius: var(--glass-border-radius);
@@ -549,6 +551,7 @@ astro-island:has(> .liquid-glass-layer) {
 /* Interactive glass needs the pointer to light up. Clicks still bubble to the host. */
 .liquid-glass-layer[data-interactive] {
 	pointer-events: auto;
+	cursor: pointer;
 }
 
 /* In forced-colors mode the layer is hidden and the host keeps its own look. */
@@ -561,9 +564,15 @@ astro-island:has(> .liquid-glass-layer) {
 		backdrop-filter: none;
 	}
 
-	.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer)::before,
-	.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer)::after {
+	/* Only the panels' own highlight overlays; other hosts (like the button
+	   hover overlay) keep their pseudo-elements. */
+	.glass-panel.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer)::before,
+	.glass-panel.has-liquid-glass:has(> astro-island:not([ssr]) > .liquid-glass-layer)::after {
 		display: none;
+	}
+
+	.semester-section.has-liquid-glass:hover:has(> astro-island) {
+		border-color: var(--accent-regular);
 	}
 }
 
@@ -585,6 +594,7 @@ astro-island:has(> .liquid-glass-layer) {
 }
 
 #menu-content.menu-content {
+	position: absolute;
 	--glass-radius: 1.25rem;
 }
 
