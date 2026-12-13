@@ -5,6 +5,8 @@ interface Props {
 	variant?: 'regular' | 'clear';
 	/** Optional colour that tints the glass. */
 	tint?: string;
+	/** Lights up and flexes under the pointer, like a button's glass. */
+	interactive?: boolean;
 	/** Extra class names for the layer. */
 	className?: string;
 }
@@ -15,13 +17,14 @@ interface Props {
  * existing frosted look; once this island hydrates, global.css swaps that
  * look for the glass (see the `.has-liquid-glass` rules).
  */
-export default function LiquidGlass({ variant = 'regular', tint, className }: Props) {
+export default function LiquidGlass({ variant = 'regular', tint, interactive = false, className }: Props) {
 	return (
 		<Glass
 			aria-hidden="true"
 			data-theme="dark"
 			variant={variant}
 			tint={tint}
+			interactive={interactive}
 			className={['liquid-glass-layer', className].filter(Boolean).join(' ')}
 		/>
 	);

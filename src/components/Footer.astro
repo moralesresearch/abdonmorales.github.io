@@ -1,12 +1,14 @@
 ---
 import Icon from './Icon.astro';
+import LiquidGlass from './LiquidGlass';
 import { version as astroVersion } from 'astro/package.json';
 
 const currentYear = new Date().getFullYear();
 const endCopyYear = new Date().getFullYear() + 2;
 ---
 
-<footer class="footer-shell glass-panel flush">
+<footer class="footer-shell glass-panel flush has-liquid-glass">
+	<LiquidGlass client:visible />
 	<div class="group">
 		<p>
 			Designed & Developed in Austin, Texas with <a href="https://astro.build/">Astro {astroVersion}</a>

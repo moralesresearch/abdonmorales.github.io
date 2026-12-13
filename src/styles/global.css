@@ -301,7 +301,8 @@ h5 {
 
 .liquid-glass {
 	position: relative;
-	overflow: hidden;
+	/* clip, not hidden: hidden would make this a scroll container and stop the nav from sticking. */
+	overflow: clip;
 	isolation: isolate;
 	border-radius: var(--glass-border-radius);
 	background-color: color-mix(in srgb, var(--glass-surface-strong) 86%, transparent);
@@ -531,12 +532,23 @@ body:not(.using-mouse) button:focus {
 	isolation: isolate;
 }
 
+/* Astro's island wrapper is display: contents, so pass the host's corner
+   radius down through it. A host can still set --glass-radius instead. */
+astro-island:has(> .liquid-glass-layer) {
+	border-radius: inherit;
+}
+
 .liquid-glass-layer {
 	position: absolute;
 	inset: 0;
 	z-index: -1;
 	border-radius: var(--glass-radius, inherit);
 	pointer-events: none;
+}
+
+/* Interactive glass needs the pointer to light up. Clicks still bubble to the host. */
+.liquid-glass-layer[data-interactive] {
+	pointer-events: auto;
 }
 
 /* In forced-colors mode the layer is hidden and the host keeps its own look. */
@@ -558,5 +570,55 @@ body:not(.using-mouse) button:focus {
 @media (forced-colors: active) {
 	.liquid-glass-layer {
 		display: none;
+	}
+}
+
+/* Nav glass ---------------------------------------------------------------
+   Phones: the whole nav bar is one piece of glass, and so is the drop-down
+   menu. Wider screens: the bar itself goes clear and the title, the links
+   and the social icons each float as their own capsule, the way Apple's
+   toolbars do. Glisse only bends glass smaller than about 80,000 px², and
+   the full-width bar is larger than that, so the capsules bend and the bar
+   could not. */
+.nav-capsule {
+	--glass-radius: 999rem;
+}
+
+#menu-content.menu-content {
+	--glass-radius: 1.25rem;
+}
+
+@media not (min-width: 50em) {
+	.nav-capsule > astro-island > .liquid-glass-layer {
+		display: none;
+	}
+}
+
+@media (min-width: 50em) {
+	.nav-shell > astro-island > .liquid-glass-layer,
+	#menu-content > astro-island > .liquid-glass-layer {
+		display: none;
+	}
+
+	.site-title.nav-capsule {
+		justify-self: start;
+		padding: 0.55rem 1.15rem 0.55rem 0.85rem;
+		border-radius: 999rem;
+	}
+
+	.nav-pill {
+		justify-self: center;
+		border-radius: 999rem;
+	}
+
+	.socials.nav-capsule {
+		padding: 0.15rem 0.35rem;
+		border-radius: 999rem;
+	}
+
+	.nav-pill:has(> astro-island:not([ssr])) .nav-items {
+		background: none;
+		border-color: transparent;
+		box-shadow: none;
 	}
 }

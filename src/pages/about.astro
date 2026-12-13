@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 import ContactCTA from "../components/ContactCTA.astro";
 import Hero from "../components/Hero.astro";
+import LiquidGlass from "../components/LiquidGlass";
 ---
 
 <BaseLayout
@@ -40,7 +41,8 @@ import Hero from "../components/Hero.astro";
 				</div>
 				<section>
 					<h2 class="section-title">Education</h2>
-					<div class="content education-card glass-panel flush">
+					<div class="content education-card glass-panel flush has-liquid-glass">
+						<LiquidGlass client:visible />
 						<div class="education-header">
 							<p class="university">University of Texas at Austin</p>
 							<p class="degree">Economics, Bachelor of Science</p>
