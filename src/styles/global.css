@@ -608,9 +608,17 @@ astro-island:has(> .liquid-glass-layer) {
 }
 
 /* The phone menu sits over busy content, so its clear glass carries a
-   near-solid page-coloured tint. It still bends at the rim, with no blur. */
+   near-solid page-coloured tint. It still bends at the rim, with almost no blur. */
 #menu-content > astro-island > .liquid-glass-layer[data-tint] {
 	background-color: color-mix(in srgb, var(--lg-tint) 98%, transparent);
+}
+
+/* Glisse draws nothing under prefers-reduced-transparency, so give the menu
+   a solid page-coloured background to read on. */
+@media (prefers-reduced-transparency: reduce) {
+	#menu-content.menu-content {
+		background: var(--gray-999);
+	}
 }
 
 @media not (min-width: 50em) {
