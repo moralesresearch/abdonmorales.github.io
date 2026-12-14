@@ -77,7 +77,9 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 		</div>
 	</noscript>
 	<div id="menu-content" class="has-liquid-glass" hidden>
-		<LiquidGlass client:idle />
+		<!-- Tinted with the page colour: still clear glass with a bent rim, but
+		     dark enough that the menu reads over whatever is behind it. -->
+		<LiquidGlass client:idle tint="var(--gray-999)" />
 		<div class="nav-pill nav-capsule has-liquid-glass">
 			<LiquidGlass client:idle />
 			<ul class="nav-items">
