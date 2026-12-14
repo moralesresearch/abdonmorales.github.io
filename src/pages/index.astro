@@ -11,6 +11,7 @@ import Grid from '../components/Grid.astro';
 import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
 import Pill from '../components/Pill.astro';
+import LiquidGlass from '../components/LiquidGlass';
 import PortfolioPreview from '../components/PortfolioPreview.astro';
 // Page section components
 import ContactCTA from '../components/ContactCTA.astro';
@@ -28,7 +29,8 @@ const projects = (await getCollection('work'))
 <BaseLayout>
 	<div class="stack gap-20 lg:gap-48">
 		<div class="wrapper stack gap-8 lg:gap-20">
-			<header class="hero glass-panel flush glass-soft">
+			<header class="hero glass-panel flush glass-soft has-liquid-glass">
+				<LiquidGlass client:visible />
 				<Hero
 					title="Hello, my name is Abdon Morales"
 					tagline="I am a B.S Economics student currently studying at the University of Texas at Austin."

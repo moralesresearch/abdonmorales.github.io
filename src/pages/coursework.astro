@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactCTA from "../components/ContactCTA.astro";
 import DropdownList from "../components/DropdownList.astro";
 import Hero from "../components/Hero.astro";
+import LiquidGlass from "../components/LiquidGlass";
 import { defineAction } from "astro:actions";
 
 /*
@@ -386,37 +387,44 @@ const fall2026 = [
 			/>
 
 			<section class="content">
-				<div class="semester-section">
+				<div class="semester-section has-liquid-glass">
+					<LiquidGlass client:visible />
 					<h2 class="semester-title">Fall 2024</h2>
 					<DropdownList dropdownItems={fall2024} />
 				</div>
 
-				<div class="semester-section">
+				<div class="semester-section has-liquid-glass">
+					<LiquidGlass client:visible />
 					<h2 class="semester-title">Spring 2025</h2>
 					<DropdownList dropdownItems={spring2025} />
 				</div>
 
-				<div class="semester-section">
+				<div class="semester-section has-liquid-glass">
+					<LiquidGlass client:visible />
 					<h2 class="semester-title">Summer 2025</h2>
 					<DropdownList dropdownItems={summer2025} />
 				</div>
 
-				<div class="semester-section">
+				<div class="semester-section has-liquid-glass">
+					<LiquidGlass client:visible />
 					<h2 class="semester-title">Fall 2025</h2>
 					<DropdownList dropdownItems={fall2025} />
 				</div>
 
-				<div class="semester-section">
+				<div class="semester-section has-liquid-glass">
+					<LiquidGlass client:visible />
 					<h2 class="semester-title">Spring 2026</h2>
 					<DropdownList dropdownItems={spring2026} />
 				</div>
 
-				<div class="semester-section">
+				<div class="semester-section has-liquid-glass">
+					<LiquidGlass client:visible />
 					<h2 class="semester-title">Summer 2026</h2>
 					<DropdownList dropdownItems={summer2026} />
 				</div>
 
-				<div class="semester-section">
+				<div class="semester-section has-liquid-glass">
+					<LiquidGlass client:visible />
 					<h2 class="semester-title">Fall 2026</h2>
 					<DropdownList dropdownItems={fall2026} />
 				</div>

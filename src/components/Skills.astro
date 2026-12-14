@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import LiquidGlass from './LiquidGlass';
 interface Props {
 	class?: string | string[] | Record<string, boolean>;
 }
@@ -7,7 +8,8 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<section class:list={['box skills glass-panel flush', className]}>
+<section class:list={['box skills glass-panel flush has-liquid-glass', className]}>
+	<LiquidGlass client:visible />
 	<div class="stack gap-2 lg:gap-4">
 		<Icon icon="linux" color="var(--accent-regular)" size="2.5rem" gradient />
 		<h2>OS Architect</h2>

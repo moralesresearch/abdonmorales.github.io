@@ -1,9 +1,11 @@
 ---
 import CallToAction from './CallToAction.astro';
 import Icon from './Icon.astro';
+import LiquidGlass from './LiquidGlass';
 ---
 
-<aside class="contact-cta glass-panel flush">
+<aside class="contact-cta glass-panel flush has-liquid-glass">
+	<LiquidGlass client:visible />
 	<h2>Interested in working together?</h2>
 	<CallToAction href="mailto:abdonmorales@utexas.edu">
 		Send Me a Message
