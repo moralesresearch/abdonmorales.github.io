@@ -1,21 +1,21 @@
 {
-  "totalFiles": 82,
-  "totalOriginalSize": 30149253,
-  "totalCompressedSize": 20729279,
-  "compressionRatio": 31.244468975732165,
+  "totalFiles": 84,
+  "totalOriginalSize": 30453240,
+  "totalCompressedSize": 20850477,
+  "compressionRatio": 31.532812272191723,
   "files": [
     {
       "path": "404.html",
-      "originalSize": 16329,
-      "compressedSize": 6325,
-      "ratio": 61.26523363341294,
+      "originalSize": 23769,
+      "compressedSize": 9431,
+      "ratio": 60.322268500988685,
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
       "path": "about/index.html",
-      "originalSize": 28335,
-      "compressedSize": 10949,
-      "ratio": 61.35874360331746,
+      "originalSize": 37371,
+      "compressedSize": 14152,
+      "ratio": 62.131064194161254,
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
@@ -23,6 +23,13 @@
       "originalSize": 17074,
       "compressedSize": 9838,
       "ratio": 42.380227246105186,
+      "techniques": "Delta+LZ77-Hash+Huffman"
+    },
+    {
+      "path": "assets/LiquidGlass.CAYhgrCg.js",
+      "originalSize": 172956,
+      "compressedSize": 78915,
+      "ratio": 54.37278845486713,
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
@@ -40,10 +47,10 @@
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
-      "path": "assets/about.D04ItOhZ.css",
-      "originalSize": 22566,
-      "compressedSize": 8152,
-      "ratio": 63.87485597802003,
+      "path": "assets/about.CHjEa3dt.css",
+      "originalSize": 24234,
+      "compressedSize": 8819,
+      "ratio": 63.60897912024428,
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
@@ -187,10 +194,10 @@
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
-      "path": "assets/client.BkDVtqqA.js",
-      "originalSize": 224001,
-      "compressedSize": 112189,
-      "ratio": 49.915848589961655,
+      "path": "assets/client.ChprbbZR.js",
+      "originalSize": 211333,
+      "compressedSize": 106495,
+      "ratio": 49.607964681332305,
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
@@ -439,6 +446,13 @@
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
+      "path": "assets/index.mLZ88xQH.js",
+      "originalSize": 12366,
+      "compressedSize": 7789,
+      "ratio": 37.01277696910885,
+      "techniques": "Delta+LZ77-Hash+Huffman"
+    },
+    {
       "path": "assets/page.sJrt8mpm.js",
       "originalSize": 2253,
       "compressedSize": 2424,
@@ -496,9 +510,9 @@
     },
     {
       "path": "coursework/index.html",
-      "originalSize": 47751,
-      "compressedSize": 14537,
-      "ratio": 69.55665849929844,
+      "originalSize": 59620,
+      "compressedSize": 17945,
+      "ratio": 69.9010399194901,
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
@@ -510,9 +524,9 @@
     },
     {
       "path": "index.html",
-      "originalSize": 33204,
-      "compressedSize": 11794,
-      "ratio": 64.48018311046862,
+      "originalSize": 47181,
+      "compressedSize": 15263,
+      "ratio": 67.65011339310317,
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
@@ -524,58 +538,58 @@
     },
     {
       "path": "work/critters312/index.html",
-      "originalSize": 50675,
-      "compressedSize": 20180,
-      "ratio": 60.17760236803158,
+      "originalSize": 61007,
+      "compressedSize": 23475,
+      "ratio": 61.520809087481766,
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
       "path": "work/graphy/index.html",
-      "originalSize": 25674,
-      "compressedSize": 10467,
-      "ratio": 59.23112876840384,
+      "originalSize": 36006,
+      "compressedSize": 13743,
+      "ratio": 61.831361439760045,
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
       "path": "work/index.html",
-      "originalSize": 26322,
-      "compressedSize": 9673,
-      "ratio": 63.25127269964288,
+      "originalSize": 38440,
+      "compressedSize": 13008,
+      "ratio": 66.16024973985432,
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
       "path": "work/kernel/index.html",
-      "originalSize": 26125,
-      "compressedSize": 10617,
-      "ratio": 59.360765550239236,
+      "originalSize": 36457,
+      "compressedSize": 13880,
+      "ratio": 61.92775050058974,
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
       "path": "work/longhornnetwork/index.html",
-      "originalSize": 26100,
-      "compressedSize": 10320,
-      "ratio": 60.45977011494252,
+      "originalSize": 37596,
+      "compressedSize": 13607,
+      "ratio": 63.807319927651875,
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
       "path": "work/pdfcompiler/index.html",
-      "originalSize": 26833,
-      "compressedSize": 11097,
-      "ratio": 58.64420676033243,
+      "originalSize": 37744,
+      "compressedSize": 14390,
+      "ratio": 61.87473505722764,
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
       "path": "work/tacc22/index.html",
-      "originalSize": 25291,
-      "compressedSize": 10023,
-      "ratio": 60.36930133248981,
+      "originalSize": 36202,
+      "compressedSize": 13323,
+      "ratio": 63.19816584719076,
       "techniques": "Delta+LZ77-Hash+Huffman"
     },
     {
       "path": "work/utsa_camp/index.html",
-      "originalSize": 27845,
-      "compressedSize": 10751,
-      "ratio": 61.38983659543904,
+      "originalSize": 38756,
+      "compressedSize": 14037,
+      "ratio": 63.78109195995458,
       "techniques": "Delta+LZ77-Hash+Huffman"
     }
   ]
