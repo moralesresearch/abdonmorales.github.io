@@ -607,6 +607,22 @@ astro-island:has(> .liquid-glass-layer) {
 	--glass-radius: 1.25rem;
 }
 
+/* The phone menu sits over busy content, so its clear glass carries a
+   near-solid page-coloured tint. It still bends at the rim, with almost no blur. */
+#menu-content > astro-island > .liquid-glass-layer[data-tint] {
+	background-color: var(--lg-tint);
+	/* A drop shadow lifts the menu off the page content behind it. */
+	box-shadow: 0 18px 40px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.4);
+}
+
+/* Glisse draws nothing under prefers-reduced-transparency, so give the menu
+   a solid page-coloured background to read on. */
+@media (prefers-reduced-transparency: reduce) {
+	#menu-content.menu-content {
+		background: var(--gray-999);
+	}
+}
+
 @media not (min-width: 50em) {
 	.nav-capsule > astro-island > .liquid-glass-layer {
 		display: none;
