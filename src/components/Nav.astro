@@ -365,20 +365,26 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 		}
 
 		.menu-footer {
-			margin-top: 0.35rem;
 			padding: 0.5rem 1rem 0.85rem;
 			flex-wrap: wrap;
 			gap: 0.5rem;
+		}
+
+		.theme-toggle {
+			margin-left: 0;
+		}
+	}
+
+	/* The drop-down menu is showing below 50em: centre its social icons. */
+	@media (max-width: 49.99em) {
+		.menu-footer {
+			margin-top: 0.35rem;
 			justify-content: center;
 		}
 
 		.socials {
 			justify-content: center;
 			gap: 1.25rem;
-		}
-
-		.theme-toggle {
-			margin-left: 0;
 		}
 	}
 

@@ -610,7 +610,7 @@ astro-island:has(> .liquid-glass-layer) {
 /* The phone menu sits over busy content, so its clear glass carries a
    near-solid page-coloured tint. It still bends at the rim, with almost no blur. */
 #menu-content > astro-island > .liquid-glass-layer[data-tint] {
-	background-color: color-mix(in srgb, var(--lg-tint) 98%, transparent);
+	background-color: var(--lg-tint);
 	/* A drop shadow lifts the menu off the page content behind it. */
 	box-shadow: 0 18px 40px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.4);
 }
